@@ -1,0 +1,243 @@
+/* Book List Container */
+.book-list-container {
+  background: #151922; /* dark panel */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* List Header */
+.list-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.list-header h2 {
+  color: #c7d2fe; /* indigo-200 */
+  font-size: 24px;
+  margin: 0;
+}
+
+/* Search Box */
+.search-box {
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  background: #0f1217;
+  color: #e5e7eb;
+  border: 2px solid #262b33;
+  border-radius: 25px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #6366f1; /* indigo-500 */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+/* No Books Message */
+.no-books {
+  text-align: center;
+  padding: 60px 20px;
+  color: #a1a1aa; /* zinc-400 */
+}
+
+.no-books p {
+  font-size: 18px;
+}
+
+/* Table Styles */
+.table-responsive {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.book-table thead {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  color: #e5e7eb;
+}
+
+.book-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.book-table tbody tr {
+  border-bottom: 1px solid #262b33;
+  transition: background-color 0.25s ease;
+}
+
+.book-table tbody tr:hover {
+  background-color: #0f1217;
+}
+
+.book-table td {
+  padding: 15px;
+  font-size: 15px;
+  color: #e5e7eb;
+}
+
+/* Stock Badge */
+.stock-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stock-badge.out-of-stock {
+  background-color: #f44336;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-edit {
+  background-color: #2196f3;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #1976d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-delete {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+}
+
+/* Book Count */
+.book-count {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  padding-top: 15px;
+  border-top: 1px solid #262b33;
+}
+
+.book-count p {
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .book-list-container {
+    padding: 20px;
+  }
+
+  .list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  /* Transform table to cards on mobile */
+  .book-table,
+  .book-table thead,
+  .book-table tbody,
+  .book-table th,
+  .book-table td,
+  .book-table tr {
+    display: block;
+  }
+
+  .book-table thead {
+    display: none;
+  }
+
+  .book-table tbody tr {
+    margin-bottom: 20px;
+    border: 2px solid #262b33;
+    border-radius: 8px;
+    padding: 15px;
+    background: #151922;
+  }
+
+  .book-table td {
+    padding: 10px 0;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .book-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #a5b4fc; /* indigo-300 */
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  .book-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .list-header h2 {
+    font-size: 20px;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+}
